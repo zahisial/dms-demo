@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  password   String
+  name       String
+  role       Role     @default(EMPLOYEE)
+  department String
+  avatar     String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  documentsAssigned Document[] @relation("AssignedTo")
+}
+
+model Document {
+  id             String   @id @default(cuid())
+  title          String
+  type           String
+  fileType       String
+  fileSize       String
+  department     String   // section/subject
+  uploadedBy     String
+  uploadedAt     DateTime @default(now())
+  lastModified   DateTime @updatedAt
+  accessType     AccessType
+  approvalStatus ApprovalStatus @default(PENDING)
+  approvedBy     String?
+  approvedAt     DateTime?
+  publishStatus  PublishStatus?
+  publishedBy    String?
+  publishedAt    DateTime?
+  tags           String[]
+  description    String?
+  url            String
+  thumbnail      String?
+  expiryDate     DateTime?
+  requiresAcceptance Boolean @default(false)
+  notifyAllAfterApproval Boolean @default(false)
+  securityLevel  SecurityLevel @default(PUBLIC)
+  assignedTo     String?  // userId
+  assignedDate   DateTime?
+  priority       Priority? @default(MEDIUM)
+  isDeleted      Boolean  @default(false)
+  deletedAt      DateTime?
+  deletedBy      String?
+  rejectionReason String?
+  rejectedBy     String?
+  rejectedAt     DateTime?
+
+  assignedUser User? @relation("AssignedTo", fields: [assignedTo], references: [id])
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  EMPLOYEE
+}
+
+enum AccessType {
+  PUBLIC
+  DEPARTMENT
+  RESTRICTED
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REVISION
+  ACKNOWLEDGED
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum SecurityLevel {
+  PUBLIC
+  RESTRICTED
+  CONFIDENTIAL
+  TOP_SECRET
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
