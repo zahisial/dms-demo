@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 // ... rest of imports
 // import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
@@ -56,5 +56,6 @@ function App() {
     </BrowserRouter>
   );
 }
+
 
 export default App;

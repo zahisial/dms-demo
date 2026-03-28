@@ -17,6 +17,7 @@ app.use(cors());
 app.use(express.json());
 
 // Routes (you'll add them later)
+
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api', indexRoutes)

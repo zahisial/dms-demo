@@ -1,0 +1,5 @@
+Demo login credentials
+fms-admin@edaratgroup.com / admin123
+fms-hr@edaratgroup.com / manager123
+fms-em001@edaratgroup.com / employee123
+admini_iso@edaratgroup.com / $ecuRe_#K3y
